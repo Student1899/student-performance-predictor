@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Student Performance Predictor</title>
+
+    <style>
+
+        body{
+            font-family: Arial;
+            background-color: #f2f2f2;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 30px;
+        }
+
+        .container{
+            background-color: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 500px;
+            box-shadow: 0px 0px 10px gray;
+        }
+
+        h1{
+            text-align: center;
+            color: #333;
+        }
+
+        label{
+            font-weight: bold;
+        }
+
+        .range-text{
+            font-size: 13px;
+            color: gray;
+            margin-bottom: 5px;
+        }
+
+        input{
+            width: 100%;
+            padding: 10px;
+            margin-top: 5px;
+            margin-bottom: 15px;
+            border-radius: 5px;
+            border: 1px solid gray;
+        }
+
+        button{
+            width: 100%;
+            padding: 12px;
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+
+        button:hover{
+            background-color: #45a049;
+        }
+
+        .result{
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #e7ffe7;
+            border-radius: 5px;
+            text-align: center;
+            font-size: 18px;
+        }
+
+        .metrics{
+            margin-top: 20px;
+            padding: 15px;
+            background-color: #f0f8ff;
+            border-radius: 5px;
+        }
+
+        .graph{
+            margin-top: 20px;
+            text-align: center;
+        }
+
+        .graph img{
+            width: 100%;
+            border-radius: 5px;
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+    <div class="container">
+
+        <h1>Student Performance Predictor</h1>
+
+        <form action="/predict" method="POST">
+
+            <label>Hours Studied</label>
+            <div class="range-text">
+                Enter value between 0 and 18
+            </div>
+
+            <input
+                type="number"
+                step="any"
+                name="hours_studied"
+                min="0"
+                max="18"
+                required
+            >
+
+            <label>Previous Scores</label>
+            <div class="range-text">
+                Enter value between 0 and 100
+            </div>
+
+            <input
+                type="number"
+                step="any"
+                name="previous_scores"
+                min="0"
+                max="100"
+                required
+            >
+
+            <label>Sleep Hours</label>
+            <div class="range-text">
+                Enter value between 4 and 12
+            </div>
+
+            <input
+                type="number"
+                step="any"
+                name="sleep_hours"
+                min="4"
+                max="12"
+                required
+            >
+
+            <label>Sample Papers Practiced</label>
+            <div class="range-text">
+                Enter value between 0 and 20
+            </div>
+
+            <input
+                type="number"
+                step="any"
+                name="sample_papers_practiced"
+                min="0"
+                max="20"
+                required
+            >
+
+            <button type="submit">
+                Predict Score
+            </button>
+
+        </form>
+
+        <a href="/">
+            <button
+                type="button"
+                style="margin-top:10px; background-color:gray;">
+                Clear
+            </button>
+        </a>
+
+        {% if prediction_text %}
+
+            <div class="result">
+                {{ prediction_text }}
+            </div>
+
+            <div class="metrics">
+
+                <h3>Model Accuracy Metrics</h3>
+
+                <p><strong>MAE:</strong> {{ mae }}</p>
+
+                <p><strong>R² Score:</strong> {{ r2 }}</p>
+
+            </div>
+
+            <div class="graph">
+
+                <h3>Actual vs Predicted Graph</h3>
+
+                <img
+                    src="{{ url_for('static',
+                    filename='graph1.png') }}"
+                    alt="Graph 1"
+                >
+
+            </div>
+
+            <div class="graph">
+
+                <h3>Study Hours vs Exam Score</h3>
+
+                <img
+                    src="{{ url_for('static',
+                    filename='graph2.png') }}"
+                    alt="Graph 2"
+                >
+
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>
